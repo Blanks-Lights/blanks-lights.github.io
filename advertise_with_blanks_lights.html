@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advertise with Blanks Lights</title>
+    <style>
+        /* ========================================================== 
+           BLANKS LIGHTS BRAND THEME STYLES 
+           ========================================================== */ 
+        /* Base Reset & Design Variables */ 
+        :root { 
+            --bg-dark: #0b0c10; 
+            --color-white: #ffffff; 
+            /* DEFAULT / OTHER THEME (Classic Blue & Purple Neon) */ 
+            --color-1: #0062ff; 
+            --color-2: #b700ff; 
+            --text-active-color: #ffffff; 
+            --gradient-primary: linear-gradient(135deg, var(--color-1), var(--color-2)); 
+        } 
+        /* CHRISTMAS THEME MODIFIER (Red, White, & Green Neon) */ 
+        [data-theme="christmas"] { 
+            --gradient-primary: linear-gradient(135deg, #ff0000, #ffffff, #00ff00); 
+            --text-active-color: #000000; /* Dark text for high-contrast visibility */ 
+        } 
+        /* HALLOWEEN THEME MODIFIER (Orange, Purple, & Green Neon) */ 
+        [data-theme="halloween"] { 
+            --gradient-primary: linear-gradient(135deg, #fc8800, #6900fc, #00fc00); 
+            --text-active-color: #000000; /* Dark text for high-contrast visibility */ 
+        } 
+        /* Body / Global Layout */ 
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--color-white); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            transition: background-color 0.3s ease; 
+            margin: 0;
+            padding: 0;
+        } 
+        /* Text Gradient Heading Style */ 
+        h1 { 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            background: var(--gradient-primary); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            letter-spacing: 0.5px; 
+            transition: background 0.3s ease; 
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8)); 
+            margin-top: 0;
+        } 
+        /* Modern Outline Neon Button Style */ 
+        .custom-button { 
+            display: block; 
+            width: 100%; 
+            padding: 1rem 2rem; 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            color: var(--color-white); 
+            text-decoration: none; 
+            background: rgba(255, 255, 255, 0.03); 
+            border: 2px solid transparent; 
+            border-image: var(--gradient-primary) 1; /* Forces sharp neon border line */ 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-shadow: 0px 1px 3px rgba(0,0,0,0.9); 
+            text-align: center;
+            box-sizing: border-box;
+        } 
+        /* Hover State - Fills button with the active gradient background */ 
+        .custom-button:hover { 
+            transform: translateY(-2px); 
+            background: var(--gradient-primary); 
+            color: var(--text-active-color); 
+            text-shadow: none; 
+            box-shadow: 0 5px 15px rgba(0, 98, 255, 0.2), 0 5px 15px rgba(183, 0, 255, 0.2); 
+        } 
+        /* Translucent Frosted Glass Info Container */ 
+        .info-panel { 
+            background: rgba(255, 255, 255, 0.02); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 2rem; 
+            backdrop-filter: blur(4px); 
+            margin-bottom: 2rem;
+        }
+
+        /* ========================================================== 
+           TEMPLATE LAYOUT STYLES (Easily Editable)
+           ========================================================== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .theme-selector {
+            margin-top: 1.5rem;
+        }
+        .theme-selector select {
+            background: #1f2833;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .lead-text {
+            font-size: 1.2rem;
+            color: #c5a8ff;
+            max-width: 600px;
+            margin: 1rem auto 0 auto;
+            opacity: 0.85;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .info-panel h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.75rem;
+        }
+        .info-panel p {
+            line-height: 1.6;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+        .info-panel ul {
+            padding-left: 1.2rem;
+            color: #e0e0e0;
+        }
+        .info-panel li {
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        .cta-section {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .cta-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER SECTION -->
+        <header>
+            <h1>Advertise with Blanks Lights</h1>
+            <h2>Discover high-visibility advertising opportunities with Blanks Lights</h2>
+        </header>
+
+        <!-- ADVERTISING OPTIONS GRID -->
+        <div class="grid">
+            
+            <!-- Type 1: The big screen -->
+            <div class="info-panel">
+                <h2>The big screen</h2>
+                <p>High-visibility, displayed inbetween every show.</p>
+                <ul>
+                    <li><strong>Rotation:</strong> Every 30 minutes.</li>
+                    <li><strong>Formats:</strong> Static graphics, animations, or video .</li>
+                    <li><strong>Best For:</strong> High-impact brand awareness campaigns.</li>
+                </ul>
+            </div>
+
+            <!-- Type 2: Website -->
+            <div class="info-panel">
+                <h2>Online</h2>
+                <p>Integrate your brand directly into our website. Have videos, text, photo's and more with your media on our social media pages.</p>
+                <ul>
+                    <li><strong>Placement:</strong> As a note on the home page, in the credits and more.</li>
+                    <li><strong>Reach:</strong> Seen by people that don't just go to the light show but see about the light show online.</li>
+                </ul>
+            </div>
+
+            <!-- Type 3: Social media -->
+            <div class="info-panel">
+                <h2>Other</h2>
+                <p>Have something else in mind? Get in touch to discuss a plan for you.</p>
+                <ul>
+                    <li><strong></strong> 100% custom for you.</li>
+                    <li><strong></strong> Custom advertisement methods and we are extreamly flexable.</li>
+                </ul>
+            </div>
+
+
+        </div>
+
+        <!-- CALL TO ACTION (GET IN TOUCH) -->
+        <div class="cta-section">
+            <p>Ready to light up your business growth? Let's discuss a package tailored for you.</p>
+            <!-- EDIT URL BELOW: Change the href attribute to your desired link -->
+            <a href="https://tally.so/r/EkG7yq" class="custom-button">Get In Touch</a>
+        </div>
+
+    </div>
+
+
+</body>
+</html>
