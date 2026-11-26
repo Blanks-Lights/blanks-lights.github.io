@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/449drxzcm/44rb8u7r9/BL%20light%20icon%2064x64%20no%20bg.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blanks Lights | Gallery</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root {
+            --bg-dark: #0b0c10;
+            --color-blue: #0062ff;
+            --color-purple: #b700ff;
+            --color-white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        header { width: 100%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .logo { max-width: 110px; height: auto; }
+        .back-btn {
+            padding: 0.6rem 1.2rem;
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            background: rgba(255,255,255,0.03);
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--gradient-primary); }
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        .gallery-grid {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .gallery-card img, .gallery-card iframe {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border: none;
+            cursor: pointer;
+        }
+        .card-details { padding: 1rem; text-align: left; }
+        .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
+        .card-info { font-size: 0.92rem; color: rgba(255,255,255,0.85); line-height: 1.4; margin-bottom: 0.6rem; }
+        .card-author { font-size: 0.8rem; color: #a78bfa; font-weight: 600; }
+        .status-msg { text-align: center; color: rgba(255,255,255,0.6); grid-column: 1 / -1; padding: 2rem; }
+
+        /* Fullscreen Lightbox for Photos */
+        .lightbox {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+            z-index: 999; justify-content: center; align-items: center; padding: 1rem;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 95%; max-height: 90vh; border: 2px solid var(--color-purple); }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="https://uploads.onecompiler.io/449drxzcm/44rb8u7r9/Blanks%20lights%20black%20no%20bg.png" alt="Blanks Lights">
+        <a href="index.html" class="back-btn">Home</a>
+    </header>
+
+    <h1>Gallery</h1>
+    <main class="gallery-grid" id="gallery-grid"><p class="status-msg">Loading gallery...</p></main>
+
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+        <img id="lightbox-img" src="" alt="Full view">
+    </div>
+
+    <script>
+        const GALLERY_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbpxARI-bzUxirmS5ifhfUOeNJM9hikV0ibHhNPVFh-kdz6paG79DKl47Fg_byXcx3rnHXVU2-V37k/pub?gid=1604916744&single=true&output=csv";
+
+        function getDriveId(url) {
+            if (!url) return null;
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : null;
+        }
+
+        function getDriveId(url) {
+            if (!url) return null;
+            const match = url.trim().match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.trim().match(/\/d\/([a-zA-Z0-9_-]+)/) || url.trim().match(/id=([a-zA-Z0-9_-]+)/);
+            return match ? match.pop() : null;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], val = "", inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text.charAt(i), next = text.charAt(i + 1);
+                if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+                else if (c === '"') { inQuotes = !inQuotes; }
+                else if (c === ',' && !inQuotes) { row.push(val); val = ""; }
+                else if ((c === '\n' || c === '\r') && !inQuotes) {
+                    if (val || row.length) { row.push(val); rows.push(row); row = []; val = ""; }
+                } else { val += c; }
+            }
+            if (val || row.length) { row.push(val); rows.push(row); }
+            return rows;
+        }
+
+        function openLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").classList.add("open");
+        }
+
+        fetch(GALLERY_CSV_URL)
+            .then(res => res.text())
+            .then(csv => {
+                const rows = parseCSV(csv).slice(1).reverse();
+                const grid = document.getElementById("gallery-grid");
+                if (!rows.length) { grid.innerHTML = '<p class="status-msg">No photos or videos yet!</p>'; return; }
+
+                grid.innerHTML = rows.map(r => {
+                    const link = (r.shift() || "").trim();
+                    const title = r.shift() || "";
+                    const info = r.shift() || "";
+                    const author = r.shift() || "";
+                    const type = (r.shift() || "").trim().toLowerCase();
+
+                    const id = getDriveId(link);
+                    const isVideo = type === "video";
+                    let mediaHTML = "";
+
+                    if (isVideo && id) {
+                        mediaHTML = `<iframe src="https://google.com{id}/preview" allow="autoplay; fullscreen"></iframe>`;
+                    } else {
+                        const imgSrc = id ? "https://lh3.googleusercontent.com/d/" + id : link;
+                        mediaHTML = `<img src="${imgSrc}" alt="${title || 'Gallery photo'}" loading="lazy" referrerpolicy="no-referrer" onclick="openLightbox('${imgSrc}')">`;
+                    }
+
+                    return `
+                        <div class="gallery-card">
+                            ${mediaHTML}
+                            <div class="card-details">
+                                ${title ? `<div class="card-title">${title}</div>` : ""}
+                                ${info ? `<p class="card-info">${info}</p>` : ""}
+                                ${author ? `<div class="card-author">By: ${author}</div>` : ""}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            })
+            .catch(() => {
+                document.getElementById("gallery-grid").innerHTML = '<p class="status-msg">Could not load gallery right now.</p>';
+            });
+    </script>
+</body>
+</html>
