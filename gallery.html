@@ -94,19 +94,17 @@
         <img id="lightbox-img" src="" alt="Full view">
     </div>
 
-    <script>
+        <script>
         const GALLERY_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbpxARI-bzUxirmS5ifhfUOeNJM9hikV0ibHhNPVFh-kdz6paG79DKl47Fg_byXcx3rnHXVU2-V37k/pub?gid=1604916744&single=true&output=csv";
 
         function getDriveId(url) {
-            if (!url) return null;
-            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+            if (!url || (!url.includes("drive.google.com") && !url.includes("docs.google.com"))) {
+                return null;
+            }
+            const match = url.trim().match(/\/file\/d\/([a-zA-Z0-9_-]+)/) 
+                       || url.trim().match(/\/d\/([a-zA-Z0-9_-]+)/) 
+                       || url.trim().match(/[?&]id=([a-zA-Z0-9_-]+)/);
             return match ? match[1] : null;
-        }
-
-        function getDriveId(url) {
-            if (!url) return null;
-            const match = url.trim().match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.trim().match(/\/d\/([a-zA-Z0-9_-]+)/) || url.trim().match(/id=([a-zA-Z0-9_-]+)/);
-            return match ? match.pop() : null;
         }
 
         function parseCSV(text) {
@@ -148,10 +146,14 @@
                     const isVideo = type === "video";
                     let mediaHTML = "";
 
-                    if (isVideo && id) {
-                        mediaHTML = `<iframe src="https://google.com{id}/preview" allow="autoplay; fullscreen"></iframe>`;
+                    if (isVideo) {
+                        if (id) {
+                            mediaHTML = `<iframe src="https://google.com{id}/preview" allow="autoplay; fullscreen"></iframe>`;
+                        } else {
+                            mediaHTML = `<video src="${link}" controls style="width:100%; height:230px; object-fit:cover;"></video>`;
+                        }
                     } else {
-                        const imgSrc = id ? "https://lh3.googleusercontent.com/d/" + id : link;
+                        const imgSrc = id ? `https://googleusercontent.com{id}` : link;
                         mediaHTML = `<img src="${imgSrc}" alt="${title || 'Gallery photo'}" loading="lazy" referrerpolicy="no-referrer" onclick="openLightbox('${imgSrc}')">`;
                     }
 
