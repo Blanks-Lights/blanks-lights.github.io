@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://uploads.onecompiler.io/449drxzcm/44rb8u7r9/BL%20light%20icon%2064x64%20no%20bg.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blanks Lights | News</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root {
+            --bg-dark: #0b0c10;
+            --color-blue: #0062ff;
+            --color-purple: #b700ff;
+            --color-white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        header { width: 100%; max-width: 700px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .logo { max-width: 110px; height: auto; }
+        .back-btn {
+            padding: 0.6rem 1.2rem;
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            background: rgba(255,255,255,0.03);
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--gradient-primary); }
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        main { width: 100%; max-width: 700px; display: flex; flex-direction: column; gap: 1.5rem; }
+        .news-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            padding: 1.5rem;
+            text-align: left;
+        }
+        .news-date { font-size: 0.85rem; color: #a78bfa; font-weight: 600; margin-bottom: 0.4rem; text-transform: uppercase; }
+        .news-title { font-size: 1.4rem; margin-bottom: 0.75rem; }
+        .news-body { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.88); white-space: pre-line; }
+        .news-img { width: 100%; max-height: 360px; object-fit: cover; margin-top: 1rem; border-radius: 4px; }
+        .status-msg { text-align: center; color: rgba(255,255,255,0.6); padding: 2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="https://uploads.onecompiler.io/449drxzcm/44rb8u7r9/Blanks%20lights%20black%20no%20bg.png" alt="Blanks Lights">
+        <a href="index.html" class="back-btn">Home</a>
+    </header>
+
+    <h1>Latest News</h1>
+    <main id="news-feed"><p class="status-msg">Loading updates...</p></main>
+
+        <script>
+        const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbpxARI-bzUxirmS5ifhfUOeNJM9hikV0ibHhNPVFh-kdz6paG79DKl47Fg_byXcx3rnHXVU2-V37k/pub?gid=0&single=true&output=csv";
+
+        function formatDriveImage(url) {
+            if (!url) return "";
+            const cleanUrl = url.trim();
+            const match = cleanUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/id=([a-zA-Z0-9_-]+)/);
+            if (!match) return cleanUrl;
+            const fileId = match.pop();
+            return "https://lh3.googleusercontent.com/d/" + fileId;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], val = "", inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text.charAt(i), next = text.charAt(i + 1);
+                if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+                else if (c === '"') { inQuotes = !inQuotes; }
+                else if (c === ',' && !inQuotes) { row.push(val); val = ""; }
+                else if ((c === '\n' || c === '\r') && !inQuotes) {
+                    if (val || row.length) { row.push(val); rows.push(row); row = []; val = ""; }
+                } else { val += c; }
+            }
+            if (val || row.length) { row.push(val); rows.push(row); }
+            return rows;
+        }
+
+        fetch(NEWS_CSV_URL)
+            .then(res => res.text())
+            .then(csv => {
+                const rows = parseCSV(csv).slice(1).reverse();
+                const feed = document.getElementById("news-feed");
+                if (!rows.length) { feed.innerHTML = '<p class="status-msg">No news posts yet!</p>'; return; }
+                feed.innerHTML = rows.map(r => {
+                    const date = r.shift() || "";
+                    const title = r.shift() || "Update";
+                    const message = r.shift() || "";
+                    const img = r.shift() || "";
+                    const imgUrl = formatDriveImage(img);
+                    return `
+                        <article class="news-card">
+                            ${date ? `<div class="news-date">${date}</div>` : ""}
+                            <h2 class="news-title">${title}</h2>
+                            <p class="news-body">${message}</p>
+                            ${imgUrl ? `<img class="news-img" src="${imgUrl}" alt="${title}" loading="lazy" referrerpolicy="no-referrer">` : ""}
+                        </article>
+                    `;
+                }).join("");
+            })
+            .catch(() => {
+                document.getElementById("news-feed").innerHTML = '<p class="status-msg">Could not load news right now.</p>';
+            });
+    </script>
+</body>
+</html>
