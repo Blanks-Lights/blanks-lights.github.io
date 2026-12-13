@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supporting Thomley | Blanks Lights</title>
+    <style>
+        /* ==========================================================
+           BLANKS LIGHTS BRAND THEME STYLES
+           ========================================================== */
+
+        /* Small Fixed Corner Home Button */
+        .home-btn {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1000;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-white);
+            text-decoration: none;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(4px);
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            transition: all 0.3s ease;
+            text-shadow: 0px 1px 3px rgba(0,0,0,0.9);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            background: var(--gradient-primary);
+            color: var(--text-active-color);
+            text-shadow: none;
+            box-shadow: 0 5px 15px rgba(0, 98, 255, 0.2), 0 5px 15px rgba(183, 0, 255, 0.2);
+        }
+
+
+        /* Base Reset & Design Variables */
+        :root {
+            --bg-dark: #0b0c10;
+            --color-white: #ffffff;
+            
+            /* DEFAULT / OTHER THEME (Classic Blue & Purple Neon) */
+            --color-1: #0062ff; 
+            --color-2: #b700ff; 
+            --text-active-color: #ffffff;
+            --gradient-primary: linear-gradient(135deg, var(--color-1), var(--color-2));
+        }
+
+        /* Body / Global Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Text Gradient Heading Style */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.8)); 
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-white);
+        }
+
+        /* Modern Outline Neon Button Style */
+        .custom-button {
+            display: block;
+            width: 100%;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-white);
+            text-decoration: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1; /* Forces sharp neon border line */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0px 1px 3px rgba(0,0,0,0.9);
+        }
+
+        /* Hover State - Fills button with the active gradient background */
+        .custom-button:hover {
+            transform: translateY(-2px);
+            background: var(--gradient-primary);
+            color: var(--text-active-color);
+            text-shadow: none;
+            box-shadow: 0 5px 15px rgba(0, 98, 255, 0.2), 0 5px 15px rgba(183, 0, 255, 0.2);
+        }
+
+        /* Translucent Frosted Glass Info Container */
+        .info-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+            margin-bottom: 2rem;
+        }
+
+        /* ==========================================================
+           PAGE LAYOUT & MEDIA SLOTS
+           ========================================================== */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* HEADER LOGO LOCKUP: Blanks Lights Logo X Thomley Logo */
+        .logo-collab-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-spot-collab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            min-height: 90px;
+            padding: 0.85rem 1.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+        }
+
+        .logo-spot-collab img {
+            max-height: 75px;
+            max-width: 220px;
+            object-fit: contain;
+        }
+
+        .collab-x {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            user-select: none;
+            line-height: 1;
+        }
+
+        /* PHOTO SPOT: Main Light Show Showcase */
+        .lights-showcase-frame {
+            position: relative;
+            width: 100%;
+            min-height: 360px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            border-image: var(--gradient-primary) 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .lights-showcase-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Ticket CTA Wrapper */
+        .ticket-cta {
+            margin-bottom: 2rem;
+        }
+
+        /* Full-Width Centered How We Help Section */
+        .how-we-help-panel {
+            width: 100%;
+            text-align: center;
+        }
+
+        .how-we-help-panel p {
+            max-width: 680px;
+            margin: 0 auto 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        ul.feature-list-centered {
+            list-style: none;
+            display: inline-block;
+            text-align: left;
+            margin: 0 auto;
+        }
+
+        ul.feature-list-centered li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.65rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        ul.feature-list-centered li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--color-2);
+        }
+
+        /* LOGO SPOT 2: About Thomley Split Panel */
+        .charity-footer-panel {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-spot-charity {
+            flex: 0 0 180px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .logo-spot-charity img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .placeholder-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-align: center;
+        }
+
+        .cta-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 1.9rem; }
+            .logo-collab-bar { flex-direction: column; gap: 0.75rem; }
+            .cta-group { grid-template-columns: 1fr; }
+            .charity-footer-panel { flex-direction: column; text-align: center; }
+            .logo-spot-charity { width: 100%; max-width: 220px; }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+  <a href="index.html" class="home-btn">&larr; Home</a>
+
+
+    <div class="container">
+        <!-- HEADER: BLANKS LIGHTS LOGO X THOMLEY LOGO -->
+        <header>
+            <div class="logo-collab-bar">
+                <div class="logo-spot-collab">
+                    <!-- REPLACE src WITH YOUR BLANKS LIGHTS LOGO -->
+                    <img src="https://uploads.onecompiler.io/449drxzcm/44rdv8wdj/Blanks%20lights%20black%20no%20bg.png" alt="Blanks Lights Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                </div>
+
+                <span class="collab-x" aria-hidden="true">&times;</span>
+
+                <div class="logo-spot-collab">
+                    <!-- REPLACE src WITH THOMLEY LOGO SPOT 1 -->
+                    <img src="https://uploads.onecompiler.io/449drxzcm/45be86qmh/Thomley-Logo-sml.png" alt="Thomley Charity Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                </div>
+            </div>
+
+            <h1>Supporting Thomley's Light Show</h1>
+            <p style="max-width: 680px; margin: 0 auto; color: rgba(255, 255, 255, 0.85);">
+                Proudly supporting Thomley by helping build, program, and power their magical Christmas Light Walk.
+            </p>
+        </header>
+
+<!-- PHOTO SPOT: THOMLEY LIGHTS IMAGE -->
+        <section aria-label="Thomley Light Show Photo">
+            <div class="lights-showcase-frame">
+                <!-- REPLACE src WITH YOUR PHOTO OF THOMLEY'S LIGHTS -->
+                <img src="https://uploads.onecompiler.io/449drxzcm/45be86qmh/thomley%20lights.png" alt="Custom pixel light show built by Blanks Lights at Thomley" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="placeholder-label" style="display:none; padding: 3rem;">
+                    <strong>[ Photo Spot: Thomley's Lights ]</strong><br>
+                    Replace <code>thomley-lights.jpg</code> with your image of the building finale or light trail.
+                </div>
+            </div>
+            <p class="caption">The custom pixel light show finale built and sequenced by Blanks Lights for Thomley's Christmas Light Walk.</p>
+        </section>
+
+        <!-- TICKET BUTTON ABOVE HOW WE HELP -->
+        <div class="ticket-cta">
+            <a href="https://thomley.digitickets.co.uk/event-tickets/82216?catID=73701" target="_blank" rel="noopener" class="custom-button">Get Your Tickets Here</a>
+        </div>
+
+        <!-- FULL-WIDTH CENTERED HOW WE HELP SECTION -->
+        <section class="info-panel how-we-help-panel">
+            <h2>Behind the Lights</h2>
+            <p>We donated hours of hands-on technical work to help bring Thomley's building display and trail finale to life:</p>
+            <ul class="feature-list-centered">
+                <li>Custom pixel sequencing and show programming</li>
+                <li>On-site hardware setup, wiring, and troubleshooting</li>
+                <li>Training the Thomley team on how pixels and controllers work</li>
+            </ul>
+        </section>
+
+        <!-- LOGO SPOT 2 & ABOUT THOMLEY -->
+        <section class="info-panel">
+            <div class="charity-footer-panel">
+                <div class="logo-spot-charity">
+                    <!-- REPLACE src WITH THOMLEY LOGO SPOT 2 -->
+                    <img src="https://uploads.onecompiler.io/449drxzcm/45be86qmh/Thomley-Logo-sml.png" alt="Thomley Official Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-label" style="display:none;">[ Thomley Logo Spot 2 ]<br>thomley-logo-2.png</span>
+                </div>
+
+                <div>
+                    <h2>About Thomley</h2>
+                    <p style="color: rgba(255, 255, 255, 0.85);">
+                        Based in Worminghall, Buckinghamshire, Thomley is an inclusive recreation and activity centre for disabled people, their families, carers, and friends—providing a welcoming space where everyone can be themselves.
+                    </p>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <a href="https://thomley.org.uk" target="_blank" rel="noopener" class="custom-button">Visit Thomley's Website</a>
+                <a href="https://thomley.org.uk/donations/1649/" target="_blank" rel="noopener" class="custom-button">Donate &amp; Support</a>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
