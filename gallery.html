@@ -59,12 +59,13 @@
             flex-direction: column;
             overflow: hidden;
         }
-        .gallery-card img, .gallery-card iframe {
+        .gallery-card img, .gallery-card iframe, .gallery-card video {
             width: 100%;
             height: 230px;
             object-fit: cover;
             border: none;
             cursor: pointer;
+            background-color: #000;
         }
         .card-details { padding: 1rem; text-align: left; }
         .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
@@ -94,7 +95,7 @@
         <img id="lightbox-img" src="" alt="Full view">
     </div>
 
-        <script>
+    <script>
         const GALLERY_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbpxARI-bzUxirmS5ifhfUOeNJM9hikV0ibHhNPVFh-kdz6paG79DKl47Fg_byXcx3rnHXVU2-V37k/pub?gid=1604916744&single=true&output=csv";
 
         function getDriveId(url) {
@@ -145,17 +146,21 @@
                     const id = getDriveId(link);
                     const isVideo = type === "video";
                     let mediaHTML = "";
-
+ 
                     if (isVideo) {
                         if (id) {
-                            mediaHTML = `<iframe src="https://google.com{id}/preview" allow="autoplay; fullscreen"></iframe>`;
+                            const previewUrl = link.split("/view")[0] + "/preview";
+                            mediaHTML = `<iframe src="${previewUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
                         } else {
-                            mediaHTML = `<video src="${link}" controls style="width:100%; height:230px; object-fit:cover;"></video>`;
+                            mediaHTML = `<video src="${link}" controls></video>`;
                         }
                     } else {
-                        const imgSrc = id ? `https://googleusercontent.com{id}` : link;
+                        const base = link.split("/file/d/")[0];
+                        const imgSrc = id ? (base + "/thumbnail?id=" + id + "&sz=w1600") : link;
                         mediaHTML = `<img src="${imgSrc}" alt="${title || 'Gallery photo'}" loading="lazy" referrerpolicy="no-referrer" onclick="openLightbox('${imgSrc}')">`;
                     }
+
+
 
                     return `
                         <div class="gallery-card">
